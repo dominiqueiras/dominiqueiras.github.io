@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marttins Ink, tatuagem em Guarulhos</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Site do Marttins Ink, do tatuador Gustavo Martins, de Guarulhos/SP, todo em preto com fotos grandes de tatuagens. Abre com os trabalhos feitos; depois vem o teste do próprio desenho em um manequim 3D ou sobre uma foto e um passo a passo para criar a tattoo; tudo vira mensagem de WhatsApp. O mural de flashes aparece quando houver artes reais no catálogo.">
+<meta name="description" content="Tatuagens em blackwork, fine line e anime por Gustavo Martins, em Guarulhos/SP. Veja os trabalhos, teste o seu desenho no corpo e peça o orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marttins Ink, tatuagem em Guarulhos">
+<meta property="og:description" content="Veja os trabalhos, teste o seu desenho no corpo e peça o orçamento pelo WhatsApp.">
+<meta property="og:image" content="trabalhos/polvo-mao.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Cpath d='M22 11a7 7 0 1 0 1 7h-6' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/bebas-neue.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json" id="dados">{"@context":"https://schema.org","@type":"TattooParlor","name":"Marttins Ink","telephone":"+5511964393143","address":{"@type":"PostalAddress","addressLocality":"Guarulhos","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/marttins.ink/"]}</script>
+</head>
+<body>
+<a class="pular" href="#feitas">Pular para os trabalhos</a>
+<header class="topo">
+  <a class="marca" href="#inicio">Marttins <span>Ink</span></a>
+  <nav aria-label="Seções"><a href="#feitas">Trabalhos</a><a class="so-largo" href="#mural" data-so-mural hidden>Mural</a><a href="#corpo">No corpo</a><a href="#criar">Criar<span class="so-largo">&nbsp;a minha</span></a></nav>
+  <button type="button" class="btn vaz so-largo" data-selecao data-so-mural hidden>Minha seleção <b class="conta">0</b></button>
+</header>
+
+<main id="inicio">
+  <section class="abre" aria-labelledby="t-inicio">
+    <button type="button" class="foto" data-ver="T-6"><img id="capa" src="trabalhos/polvo-mao.webp" srcset="trabalhos/polvo-mao-640.webp 640w, trabalhos/polvo-mao.webp 1000w" sizes="(max-width:800px) 100vw, 62vw" width="1000" height="1000" fetchpriority="high" alt="Ver de perto: tatuagem de polvo do punho aos dedos, feita pelo Gustavo"></button>
+    <div class="diz">
+      <h1 id="t-inicio"><img src="marca.webp" width="957" height="360" alt="Marttins Ink."> Tatuagem em blackwork, fine&nbsp;line e&nbsp;anime</h1>
+      <p>Por Gustavo Martins, em Guarulhos/SP. Veja os trabalhos, conte a sua ideia ou teste o seu desenho no corpo antes de pedir o orçamento.</p>
+      <div class="acoes"><a class="btn so-largo" data-oi href="https://wa.me/5511964393143" target="_blank" rel="noopener">Pedir orçamento</a><a class="btn vaz" href="#feitas">Ver trabalhos</a><a class="link" href="#corpo" data-simular>Experimentar no corpo</a></div>
+    </div>
+  </section>
+
+  <section class="feitas" id="feitas" aria-labelledby="t-feitas">
+    <div class="cab"><h2 id="t-feitas">Já está na pele</h2><p>Tatuagens feitas pelo Gustavo. <a data-insta href="https://www.instagram.com/marttins.ink/" target="_blank" rel="noopener">Ver mais no Instagram</a></p></div>
+    <div class="obras" id="obras"></div>
+    <noscript><p class="aviso">As fotos precisam do JavaScript ligado. Sem ele, veja os trabalhos <a href="https://www.instagram.com/marttins.ink/">no Instagram</a> ou <a href="https://wa.me/5511964393143">chame no WhatsApp</a>.</p></noscript>
+    <button type="button" class="btn vaz so-cel" id="mais-obras" hidden></button>
+  </section>
+
+  <section class="papel" id="papel" aria-labelledby="t-papel" hidden>
+    <div class="cab"><h2 id="t-papel">Do papel à pele</h2><p>Arraste para comparar o esboço com a tatuagem pronta.</p></div>
+    <div id="compara"></div>
+  </section>
+
+  <section class="mural" id="mural" aria-labelledby="t-mural" hidden>
+    <div class="cab"><h2 id="t-mural">Escolha na parede</h2><p id="mural-p">Toque na arte para ver os detalhes. Guarde as que gostar e peça o orçamento de todas em uma mensagem só.</p></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estilo"></div>
+    <p class="aviso" id="aviso" hidden>As artes marcadas como exemplo não são do Gustavo e não estão à venda. Servem para testar no corpo ou como ponto de partida.</p>
+    <p class="vh" id="resultado" role="status"></p>
+    <ul class="grade" id="grade"></ul>
+    <div class="vazio" id="vazio" hidden><p>Nenhuma arte com esse filtro agora. Conte a sua ideia e o Gustavo desenha.</p><a class="btn" href="#criar">Criar minha tattoo</a></div>
+    <button type="button" class="btn vaz" id="mais" hidden></button>
+  </section>
+
+  <section class="corpo" id="corpo" aria-labelledby="t-corpo">
+    <div class="cab"><h2 id="t-corpo">Experimente no corpo</h2><p>Abra o manequim 3D, prenda <span data-so-mural hidden>uma arte do mural ou </span>o seu próprio desenho e gire para ver o encaixe. Se preferir, monte sobre uma foto sua. É uma simulação: o Gustavo confirma detalhes e medida final.</p></div>
+    <div class="lado modos" id="modos" role="group" aria-label="Onde ver a arte" hidden><button type="button" data-modo="corpo" aria-pressed="true">No manequim</button><button type="button" data-modo="foto" aria-pressed="false">Na minha foto</button></div>
+    <div class="teste">
+      <div class="escolhe">
+        <div class="lado" role="group" aria-label="Lado do corpo"><button type="button" data-vista="frente">Frente</button><button type="button" data-vista="costas">Costas</button></div>
+        <fieldset><legend>Onde quer ver o resultado?</legend><div class="fila" id="regioes"></div></fieldset>
+        <div class="lado" id="lados" role="group" aria-label="Lado do manequim"><button type="button" data-lado="esquerdo">Lado esquerdo</button><button type="button" data-lado="direito">Lado direito</button></div>
+      </div>
+      <figure><svg id="silhueta" viewBox="-42 -4 84 178" role="img" aria-label="Silhueta do corpo com a arte escolhida" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="palco" tabindex="0" role="group" aria-label="Manequim 3D" aria-describedby="dica3d" hidden><canvas id="tela3d"></canvas></div>
+        <button type="button" class="btn vaz" id="inteiro" hidden>Corpo inteiro</button>
+        <div class="giros" id="giros" role="group" aria-label="Câmera do manequim" hidden><button type="button" data-cam="esq" aria-label="Girar para a esquerda"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4.6 11A8 8 0 1 1 5 16"/></svg></button><button type="button" data-cam="dir" aria-label="Girar para a direita"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6h-6M19.4 11A8 8 0 1 0 19 16"/></svg></button><button type="button" data-cam="menos" aria-label="Afastar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-cam="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-cam="volta">Vista inicial</button></div>
+        <figcaption id="dica3d" hidden>Arraste para girar. Arraste a arte para mudar de lugar. Toque em outra parte do corpo para testar ali.</figcaption>
+        <div id="foto-intro" class="so-foto"><h3>Veja na sua pele</h3><p>Escolha uma foto só da região que quer testar. Evite rosto e dados pessoais. A montagem é feita neste aparelho e some quando você sai da página.</p><ul><li>Fotografe de frente para a pele, com luz do dia.</li><li>Deixe a região inteira aparecer e sem roupa por cima.</li></ul><button type="button" class="btn" data-foto="escolhe">Escolher uma foto</button><button type="button" class="link" data-modo="corpo">Continuar no manequim, sem foto</button></div>
+        <div id="foto-mesa" class="so-foto" tabindex="0" role="group" aria-label="Sua foto com a arte. Setas movem a arte, mais e menos aproximam a foto." hidden><canvas id="foto-c"></canvas><div id="foto-caixa" hidden><span class="alca" aria-hidden="true"></span></div></div>
+        <div class="giros so-foto" id="foto-vista" role="group" aria-label="Vista da foto" hidden><button type="button" data-foto="antes" aria-pressed="false">Sem a arte</button><button type="button" data-foto="menos" aria-label="Afastar a foto">−</button><button type="button" data-foto="mais" aria-label="Aproximar a foto">+</button><button type="button" data-foto="inteira">Foto inteira</button></div>
+        <p class="so-foto foto-dica" id="foto-dica" hidden>Arraste a arte até o lugar certo e puxe o canto para aumentar e girar. O ajuste é manual: o site não detecta o contorno da pele.</p>
+        <p class="so-foto erro" id="foto-erro" role="alert"></p><input type="file" id="arquivo-foto" accept="image/png,image/jpeg,image/webp" aria-label="Escolher a foto do corpo" tabindex="-1" hidden>
+        <div class="abre3d"><button type="button" class="btn" id="abre3d" hidden>Ver no manequim 3D</button><button type="button" class="link" id="fecha3d" hidden>Usar a silhueta simples</button><p id="estado3d" role="status"></p></div></figure>
+      <div class="modelo" id="modelo" hidden>
+        <fieldset><legend>Manequim</legend><div class="fila" id="corpos"></div></fieldset>
+        <fieldset><legend>Tom de pele: <span id="tom-n"></span></legend><div class="fila tons" id="tons"></div></fieldset>
+      </div>
+      <div class="ajusta">
+        <div id="foto-ajuste" class="so-foto" hidden><h3 id="foto-n"></h3>
+          <label for="f-tam">Tamanho na foto <output id="f-tam-v" for="f-tam"></output></label><input type="range" id="f-tam" min="3" max="150" step="1">
+          <label for="f-giro">Ângulo <output id="f-giro-v" for="f-giro"></output></label><input type="range" id="f-giro" min="-180" max="180" step="1">
+          <label for="f-curva">Curvar com o corpo <output id="f-curva-v" for="f-curva"></output></label><input type="range" id="f-curva" min="0" max="100" step="5">
+          <label for="f-forca">Intensidade da tinta <output id="f-forca-v" for="f-forca"></output></label><input type="range" id="f-forca" min="20" max="100" step="5">
+          <label class="junto"><input type="checkbox" id="f-mistura"> <span>Misturar com a pele, para tinta escura</span></label>
+          <div class="setas" role="group" aria-label="Posição e espelho na foto"><button type="button" data-foto="0,-1">Subir</button><button type="button" data-foto="0,1">Descer</button><button type="button" data-foto="-1,0">Esquerda</button><button type="button" data-foto="1,0">Direita</button><button type="button" data-foto="eh" aria-pressed="false">Espelhar na horizontal</button><button type="button" data-foto="ev" aria-pressed="false">Espelhar na vertical</button><button type="button" data-foto="zera">Voltar ao ajuste inicial</button></div>
+          <div class="pedido"><label for="f-reg">Que parte do corpo é essa?<select id="f-reg"></select></label><label for="f-lado" id="f-lado-l">Seu lado<select id="f-lado"><option value="">Não informar</option><option value="esquerdo">Esquerdo</option><option value="direito">Direito</option></select></label>
+          <label for="f-cm">Tamanho que você quer, em cm (opcional)<input type="number" id="f-cm" min="1" max="60" step="1" inputmode="numeric" placeholder="A combinar"></label></div><p>A foto não serve de medida. O Gustavo confirma o tamanho na conversa.</p></div>
+        <div class="regiao" aria-live="polite"><h3 id="reg-n"></h3><p id="reg-t"></p></div>
+        <div id="controles">
+          <label for="escala"><span id="escala-n"></span> <output id="escala-v" for="escala"></output></label>
+          <input type="range" id="escala" min="3" max="20" step="1" value="10">
+          <p id="cabe" aria-live="polite"></p>
+          <details id="fino"><summary>Ajustar ângulo, espelho e tinta</summary>
+            <label for="angulo">Ângulo da arte <output id="angulo-v" for="angulo">0°</output></label>
+            <input type="range" id="angulo" min="-180" max="180" step="5" value="0">
+            <div class="setas" id="setas" role="group" aria-label="Mover a arte 1 cm" hidden><button type="button" data-move="0,1">Subir</button><button type="button" data-move="0,-1">Descer</button><button type="button" data-move="-1,0">Esquerda</button><button type="button" data-move="1,0">Direita</button><button type="button" data-move="centro">Centralizar</button></div>
+            <div class="setas" role="group" aria-label="Espelhar a arte"><button type="button" data-peca="eh" aria-pressed="false">Espelhar na horizontal</button><button type="button" data-peca="ev" aria-pressed="false">Espelhar na vertical</button></div>
+            <label for="tinta">Intensidade da tinta <output id="tinta-v" for="tinta">100%</output></label>
+            <input type="range" id="tinta" min="20" max="100" step="5" value="100">
+            <div class="setas"><button type="button" data-peca="zera">Voltar ao ajuste inicial</button></div>
+          </details>
+        </div>
+        <fieldset id="pecas" hidden><legend id="pecas-n"></legend><div id="pecas-l"></div>
+          <div class="setas" role="group" aria-label="Arte escolhida"><button type="button" data-peca="edita">Editar desenho</button><button type="button" data-peca="ver">Ocultar</button><button type="button" data-peca="sobe">Pôr por cima</button><button type="button" data-peca="desce">Pôr por baixo</button><button type="button" data-peca="tira">Tirar</button></div></fieldset>
+        <fieldset><legend>Qual desenho você quer experimentar?</legend><p id="arte-agora" hidden>Em edição: <b></b></p><div class="fila minis" id="minis"></div><button type="button" class="btn vaz" id="usa-sel" hidden>Usar minha seleção</button></fieldset>
+        <div class="junta"><button type="button" class="btn vaz" id="propria">Testar o meu desenho</button><button type="button" class="btn vaz" id="soma">Juntar outro desenho</button><input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" aria-label="Escolher a imagem do desenho" tabindex="-1" hidden>
+          <p id="propria-dica">Escolha uma foto ou print em PNG, JPEG ou WebP, até 10 MB. A imagem fica só neste aparelho. Sem simular, você também pode <a id="propria-direto" href="https://wa.me/5511964393143" target="_blank" rel="noopener">mandar o desenho direto na conversa</a>.</p><p id="pecas-aviso" role="status"></p>
+          <p id="propria-erro" role="alert" hidden><span></span> <a id="propria-zap" href="https://wa.me/5511964393143" target="_blank" rel="noopener">Mandar o desenho pela conversa</a></p></div>
+        <div id="sem-arte" hidden><p><span></span> <span data-so-mural hidden>Escolha um flash, <button type="button" class="link" data-propria>teste o seu desenho</button> ou</span><span data-sem-mural>Se preferir,</span> <a data-oi href="https://wa.me/5511964393143" target="_blank" rel="noopener">peça um orçamento geral</a></p></div>
+        <button type="button" class="btn" id="rev-corpo">Revisar pedido</button>
+        <button type="button" class="btn vaz" id="salva" hidden>Salvar a imagem</button>
+        <div class="setas so-foto" id="foto-acoes" role="group" aria-label="Sua foto" hidden><button type="button" data-foto="recorta">Ajustar recorte</button><button type="button" data-foto="troca">Trocar foto</button><button type="button" data-foto="apaga">Apagar foto</button></div>
+        <button type="button" class="btn vaz" id="combina"></button>
+        <button type="button" class="link" id="encerrar" hidden>Encerrar e apagar minhas imagens</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="criar" id="criar" aria-labelledby="t-criar">
+    <div class="cab"><h2 id="t-criar">Crie a sua</h2><p>Já tem uma ideia ou uma referência? Quatro respostas viram uma mensagem pronta, que você lê antes de enviar.</p></div>
+    <form id="briefing" novalidate>
+      <ol class="passos" id="passos" aria-label="Etapas"></ol>
+      <fieldset data-passo="estilo"><legend tabindex="-1">Qual estilo?</legend><div class="ops" id="b-estilo"></div></fieldset>
+      <fieldset data-passo="regiao" hidden><legend tabindex="-1">Em qual região do corpo?</legend><div class="ops" id="b-regiao"></div></fieldset>
+      <fieldset data-passo="tamanho" hidden><legend tabindex="-1">Qual tamanho, mais ou menos?</legend><div class="ops" id="b-tamanho"></div></fieldset>
+      <fieldset data-passo="ideia" hidden><legend tabindex="-1">Qual é a ideia?</legend>
+        <label for="ideia">Descreva o desenho ou o que não pode faltar</label>
+        <textarea id="ideia" rows="4" maxlength="600" aria-describedby="dica"></textarea>
+        <p id="dica">Tem foto de referência? Anexe na conversa, depois da mensagem.</p>
+        <label class="junto" id="ref-l" hidden><input type="checkbox" id="ref"> <span></span></label>
+        <label class="junto" id="junto-l" hidden><input type="checkbox" id="junto"> <span></span></label></fieldset>
+      <div data-passo="revisar" hidden><h3 tabindex="-1">Sua mensagem</h3><pre id="previa" tabindex="0"></pre><button type="button" class="copiar" data-copia="previa">Copiar texto</button><p>A conversa abre só com este texto e nada é enviado até você tocar em enviar por lá. Fotos e desenhos você anexa na conversa.</p></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <div class="acoes"><button type="submit" class="btn" id="continuar">Continuar</button><a class="btn" id="zap-ideia" target="_blank" rel="noopener" href="https://wa.me/5511964393143" hidden>Enviar pelo WhatsApp</a><button type="button" class="btn vaz" id="voltar" hidden>Voltar</button></div>
+      <p class="rascunho" id="rascunho" hidden><span></span> <button type="button" class="link" id="limpa-rascunho"></button></p>
+    </form>
+  </section>
+</main>
+
+<footer class="pe">
+  <img class="nome" src="marca.webp" width="957" height="360" loading="lazy" alt="Marttins Ink">
+  <p>Gustavo Martins, tatuador em <span data-cidade>Guarulhos/SP</span><span data-local>, no @kyoto.tattostudio</span></p>
+  <p><a data-oi href="https://wa.me/5511964393143" target="_blank" rel="noopener">WhatsApp <span data-fone>(11) 96439-3143</span></a> <a data-insta href="https://www.instagram.com/marttins.ink/" target="_blank" rel="noopener"><span>Instagram @<span data-arroba>marttins.ink</span></span></a></p>
+  <p class="miudo">Valor, data e disponibilidade são confirmados pelo Gustavo na conversa. <span data-so-mural hidden>Sua seleção e as</span><span data-sem-mural>As</span> respostas de “Crie a sua” ficam salvas só neste navegador. Fotos e desenhos seus ficam só na memória da página e somem quando você sai.</p>
+  <p class="apaga"><button type="button" class="link" id="apaga-tudo">Apagar meu pedido e minhas imagens</button> <span id="apaga-ok" role="status"></span></p>
+</footer>
+
+<div class="barra" id="barra"><a class="btn vaz" id="b-criar" href="#criar">Criar a minha</a><button type="button" class="btn vaz" id="b-sel" data-selecao hidden>Seleção <b class="conta">0</b></button><a class="btn vaz" id="b-duvida" href="https://wa.me/5511964393143" target="_blank" rel="noopener" hidden>Tirar dúvida</a><a class="btn" id="b-zap" data-oi href="https://wa.me/5511964393143" target="_blank" rel="noopener">Pedir orçamento</a><button type="button" class="btn" id="b-acao" hidden></button></div>
+
+<dialog id="ficha" aria-labelledby="ficha-t"><div id="ficha-c"></div></dialog>
+<dialog id="selecao" aria-labelledby="t-selecao"><button type="button" class="x" data-fecha aria-label="Fechar"></button><h2 id="t-selecao" tabindex="-1">Minha seleção</h2><div id="selecao-c"></div></dialog>
+<dialog id="revisao" aria-labelledby="t-rev"><button type="button" class="x" data-fecha aria-label="Fechar"></button><h2 id="t-rev" tabindex="-1">Revise o pedido</h2><pre id="rev-txt" tabindex="0"></pre><p id="rev-aviso" hidden><b>Antes de sair:</b> o site não guarda nem envia as suas imagens. A conversa abre só com o texto. Para mostrar o desenho ou a montagem, anexe o arquivo por lá. Ao sair da página, você pode perder suas edições.</p><button type="button" class="btn vaz" id="rev-salva" hidden>Salvar a imagem antes</button><a class="btn" id="rev-zap" target="_blank" rel="noopener" href="https://wa.me/5511964393143">Abrir no WhatsApp</a><button type="button" class="btn vaz" data-copia="rev-txt">Copiar texto</button><p>A conversa abre só com este texto e nada é enviado até você tocar em enviar por lá. Se preferir, o número é <span data-fone>(11) 96439-3143</span>.</p></dialog>
+<dialog id="editor" aria-labelledby="ed-t"></dialog>
+<dialog id="limpar" aria-labelledby="t-limpar"><h2 id="t-limpar" tabindex="-1">Apagar suas imagens?</h2><p>As artes montadas, os seus desenhos e a sua foto somem deste site. Os arquivos originais continuam no seu aparelho. As respostas de “Crie a sua”<span data-so-mural hidden> e a sua seleção</span> também ficam.</p><button type="button" class="btn" id="limpa-sim">Encerrar e apagar</button><button type="button" class="btn vaz" data-fecha>Continuar montando</button></dialog>
+<dialog id="apagar" aria-labelledby="t-apagar"><h2 id="t-apagar" tabindex="-1">Apagar tudo deste site?</h2><p>Somem as respostas do pedido, <span data-so-mural hidden>a sua seleção, </span>os desenhos, a foto e a montagem. Não dá para desfazer. O que você já enviou no WhatsApp e os arquivos do seu aparelho continuam lá.</p><button type="button" class="btn" id="apaga-sim">Apagar tudo</button><button type="button" class="btn vaz" data-fecha>Manter</button></dialog>
+<dialog id="muda-foto" aria-labelledby="t-muda"><h2 id="t-muda" tabindex="-1"></h2><p>As artes continuam na lista, mas a posição delas na foto recomeça.</p><button type="button" class="btn" id="muda-sim"></button><button type="button" class="btn vaz" data-fecha>Manter a foto</button></dialog>
+<dialog id="salvar" aria-labelledby="t-salvar"><button type="button" class="x" data-fecha aria-label="Fechar"></button><h2 id="t-salvar" tabindex="-1">Confira a imagem</h2><img id="salvar-i" alt="Simulação da tatuagem, pronta para salvar"><a class="btn" id="salvar-b" download="simulacao-tatuagem.png">Salvar imagem</a><button type="button" class="btn vaz" id="salvar-c" hidden>Compartilhar imagem</button><p>Se nada baixar, segure o dedo na imagem, ou clique nela com o botão direito, e escolha salvar. Ela só sai deste aparelho se você enviar. No WhatsApp, anexe o arquivo salvo.</p><p class="erro" id="salvar-e" role="alert"></p></dialog>
+<p class="vh" role="status" id="anuncio"></p>
+<script src="catalogo.js"></script>
+<script src="corpo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
